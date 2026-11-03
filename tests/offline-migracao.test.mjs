@@ -66,7 +66,7 @@ await wait(400); await D.sync(); await wait(200); await D.sync();
 const e4=srv.estado().meses[ANT];
 ok(e4.itens["i2:maca"]?.s==="casa","i2_0_1=2 → i2:maca em casa");
 ok(e4.itens["i1:x:abc"]?.s==="ok","extra antigo migrado");
-ok(JSON.parse(D.ev("JSON.stringify(cfg().idas.i1)")).est===1600,"valor previsto antigo (config.est) respeitado");
+ok(JSON.parse(D.ev("JSON.stringify(cfg().idas.i1)")).est===1247,"previsto antigo (config.est) trocado pelo padrão novo");
 D.click(`[data-act="mes"][data-d="-1"]`);
 ok(/R\$\s?1\.840/.test(D.txt(".pricetag")),"mês anterior mostra gasto 1.840: "+D.txt(".pricetag"));
 D.close();

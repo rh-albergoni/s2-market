@@ -58,6 +58,7 @@ const SVG={
 
 const BASE=3; // a lista padrão foi planejada para 3 pessoas
 const IDS=["i1","i2","i3","i4"];
+const PADRAO=2; // mude ao trocar a lista padrão: a planilha descarta a lista e os valores antigos
 const IDAS0={
   i1:{dia:1,nome:"Compra grande",est:1247},
   i2:{dia:8,nome:"Compra da semana",est:305},
@@ -379,6 +380,17 @@ function migracoes(){
   return ops;
 }
 
+// Lista padrão nova: só a partir do estado da planilha (nunca do cache do aparelho), para não apagar edições feitas depois
+function opsPadrao(){
+  const c=S.config||{};
+  if(c.padrao>=PADRAO)return [];
+  const ops=["lista","idas","est"].filter(k=>k in c).map(k=>del(["config",k]));
+  ops.push(set(["config","padrao"],PADRAO));
+  const atual=mesAtual();
+  if(S.meses[atual])ops.push(set(["meses",atual,"cfg","est"],Object.fromEntries(IDS.map(i=>[i,IDAS0[i].est]))));
+  return ops;
+}
+
 let tEnvio=null;
 function agendarEnvio(ms){clearTimeout(tEnvio);tEnvio=setTimeout(enviar,ms)}
 
@@ -456,7 +468,7 @@ function receber(estado,remoto){
   fila.forEach(op=>{s=normalizar(aplicar(s,op))}); // o que ainda não subiu continua valendo
   S=s;
   if(recente)notarNovos(antes,ver,true);
-  const mig=migracoes();
+  const mig=[...migracoes(),...opsPadrao()];
   if(mig.length){mig.forEach(op=>{S=normalizar(aplicar(S,op))});enfileirar(mig);agendarEnvio(50)}
   persistir();render();
 }
