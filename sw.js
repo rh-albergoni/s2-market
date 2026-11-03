@@ -1,7 +1,7 @@
 // Guarda o app no aparelho para abrir mesmo sem sinal no mercado.
 // Arquivos do app: tenta a rede primeiro (para pegar atualizações) e cai no cache se demorar.
 // As chamadas para a planilha (script.google.com) não passam por aqui.
-const CACHE = "mercado-v3.1";
+const CACHE = "mercado-v3.2";
 const ARQUIVOS = ["./", "index.html", "app.css", "app.js", "icon.svg", "icon-180.png", "manifest.webmanifest"];
 
 self.addEventListener("install", e => {
