@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado do Mês</title>
+<style>
+:root{
+  --bg:#fbf8f3; --card:#ffffff; --tx:#2a2622; --mu:#6f675e; --li:#e8e1d6;
+  --c1:#c2562f; --c2:#2f7a52; --c3:#3565a8; --c4:#8a4fa3; --ok:#2f7a52;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1916; --card:#25221e; --tx:#f1ece4; --mu:#b3aa9e; --li:#3a352f;
+    --c1:#f08a5d; --c2:#6cc596; --c3:#7fa8e8; --c4:#c792df; --ok:#6cc596;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:22px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:2rem;line-height:1.15;margin:.3em 0 .2em}
+h2{font-size:1.5rem;margin:1.8em 0 .5em}
+h3{font-size:1.15rem;margin:1.2em 0 .4em;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+p{margin:.4em 0}
+.mu{color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--li);border-radius:18px;padding:18px 18px;margin:14px 0}
+.big{font-size:1.9rem;font-weight:800}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+nav a{display:block;text-decoration:none;color:#fff;border-radius:16px;padding:14px;font-weight:700}
+nav a small{display:block;font-weight:500;opacity:.9}
+.n1{background:var(--c1)}.n2{background:var(--c2)}.n3{background:var(--c3)}.n4{background:var(--c4)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) nav a{color:#1b1916}}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 0;border-bottom:1px solid var(--li);vertical-align:top}
+td.q{color:var(--mu);white-space:nowrap;padding-left:10px;text-align:right}
+td.p{white-space:nowrap;padding-left:14px;text-align:right;font-weight:700}
+tr.sub td{border-bottom:none;padding-top:14px;font-weight:800}
+.compra{border-left:10px solid;border-radius:18px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:1.3rem;font-weight:800;margin-top:14px;padding-top:12px;border-top:3px solid var(--li)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.meta div b{display:block;font-size:1.35rem}
+.ref{margin:10px 0;padding:12px 0;border-bottom:1px solid var(--li)}
+.ref:last-child{border-bottom:none}
+.ref b{display:block}
+ul{padding-left:1.1em;margin:.3em 0}
+li{margin:.35em 0}
+.aviso{background:color-mix(in srgb,var(--c1) 12%,var(--card));border-color:color-mix(in srgb,var(--c1) 35%,var(--li))}
+</style>
+</head>
+<body>
+<main>
+
+<p class="mu">Casa com 3 pessoas · Mogi Guaçu – SP</p>
+<h1>Mercado do Mês 🛒</h1>
+<p>São 4 compras no mês. A 1ª é a maior. A 2ª e a 4ª são iguais e pequenas.</p>
+
+<div class="card">
+  <p><b>🎯 Metas de cada pessoa por dia</b></p>
+  <table>
+    <tr><td></td><td class="p mu">Carbo</td><td class="p mu">Proteína</td><td class="p mu">Calorias</td></tr>
+    <tr><td>💪 Homem, 40</td><td class="p">300 g</td><td class="p">160 g</td><td class="p">2.515</td></tr>
+    <tr><td>💪 Mulher, 40</td><td class="p">220 g</td><td class="p">130 g</td><td class="p">1.940</td></tr>
+    <tr><td>🧓 Senhor, 70</td><td class="p">220 g</td><td class="p">85 g</td><td class="p">1.760</td></tr>
+  </table>
+  <p class="mu" style="margin-top:10px">O casal treina todo dia. Nos dias de treino pesado de perna, pode subir +50 g de carbo.</p>
+</div>
+
+<div class="card">
+  <p><b>🛒 O que comprar em cada compra</b></p>
+  <div class="ref"><b style="color:var(--c1)"><span style="float:right" id="r-c1"></span>Compra 1 · dia 1 · a grande</b>Frescos da semana + proteínas para 15 dias + despensa, limpeza e higiene do mês</div>
+  <div class="ref"><b style="color:var(--c2)"><span style="float:right" id="r-c2"></span>Compra 2 · dia 8</b>Só frescos da semana + ovos e batata-doce</div>
+  <div class="ref"><b style="color:var(--c3)"><span style="float:right" id="r-c3"></span>Compra 3 · dia 15</b>Frescos da semana + proteínas para mais 15 dias</div>
+  <div class="ref"><b style="color:var(--c4)"><span style="float:right" id="r-c4"></span>Compra 4 · dia 22</b>Igual à Compra 2</div>
+</div>
+
+<div class="card">
+  <p class="mu">Total estimado do mês · para as 3 pessoas</p>
+  <p class="big" id="totalMes"></p>
+  <p>Por pessoa: <b id="porPessoa"></b> no mês</p>
+  <p class="mu">O whey não está na conta: vocês já compram por fora.</p>
+</div>
+
+<nav>
+  <a class="n1" href="#c1">Compra 1<small>dia 1 · grande</small></a>
+  <a class="n2" href="#c2">Compra 2<small>dia 8 · semana</small></a>
+  <a class="n3" href="#c3">Compra 3<small>dia 15 · média</small></a>
+  <a class="n4" href="#c4">Compra 4<small>dia 22 · semana</small></a>
+</nav>
+
+<div class="card aviso">
+  <p><b>Sobre os preços</b></p>
+  <p>São <b>estimativas</b> de preço médio de supermercado no interior de SP. Não consegui pesquisar o encarte do Big Bom. No mercado o valor pode variar uns 10% para mais ou para menos.</p>
+</div>
+
+<!-- ============ METAS ============ -->
+<h2>🎯 Metas por dia</h2>
+<p class="mu">Contas feitas para homem de ~80 kg, mulher de ~65 kg e senhor de 70 anos com ~70 kg. Se o peso for outro, a proteína é <b>2 g por kg</b> para quem treina e <b>1,2 g por kg</b> para o senhor. O carbo é <b>~3,5 g por kg</b> para quem treina todo dia e <b>~3 g por kg</b> para o senhor. Calorias = proteína × 4 + carbo × 4 + gordura × 9.</p>
+
+<div class="card">
+  <p><b>💪 Homem, 40 anos, academia</b></p>
+  <div class="meta">
+    <div>Calorias<b>2.515</b></div>
+    <div>Proteína<b>160 g</b></div>
+    <div>Carboidrato<b>300 g</b></div>
+    <div>Gordura<b>75 g</b></div>
+    <div>Fibra<b>35 g</b></div>
+    <div>Água<b>3 litros</b></div>
+  </div>
+</div>
+
+<div class="card">
+  <p><b>💪 Mulher, 40 anos, academia</b></p>
+  <div class="meta">
+    <div>Calorias<b>1.940</b></div>
+    <div>Proteína<b>130 g</b></div>
+    <div>Carboidrato<b>220 g</b></div>
+    <div>Gordura<b>60 g</b></div>
+    <div>Fibra<b>25 g</b></div>
+    <div>Água<b>2,5 litros</b></div>
+  </div>
+</div>
+
+<div class="card">
+  <p><b>🧓 Senhor, 70 anos</b></p>
+  <div class="meta">
+    <div>Calorias<b>1.760</b></div>
+    <div>Proteína<b>85 g</b></div>
+    <div>Carboidrato<b>220 g</b></div>
+    <div>Gordura<b>60 g</b></div>
+    <div>Cálcio<b>3 laticínios</b></div>
+    <div>Água<b>2 litros</b></div>
+  </div>
+  <ul>
+    <li>Proteína em <b>todas</b> as refeições, para não perder músculo.</li>
+    <li>Peixe ou sardinha 2 vezes por semana.</li>
+    <li>Beber água mesmo sem sede.</li>
+    <li>Vitamina D e remédios: conversar com o médico.</li>
+  </ul>
+</div>
+
+<!-- ============ CARDÁPIO ============ -->
+<h2>🍽️ Cardápio de um dia</h2>
+<p class="mu">Pesos dos alimentos já prontos (cozidos). Dá para trocar frango por carne, peixe ou ovos. Café, salada e Coca Zero quase não têm calorias.</p>
+<div id="cardapio"></div>
+
+<div class="card">
+  <p><b>🧊 Na volta da Compra 1 e da Compra 3</b></p>
+  <p>Separe as carnes em porções de 150 g. Congele achatado e anote a data.</p>
+</div>
+
+<!-- ============ COMPRAS ============ -->
+<div id="compras"></div>
+
+<p class="mu" style="margin-top:40px;text-align:center">Boa compra! 🧺</p>
+</main>
+
+<script>
+// [item, quantidade, preço unitário estimado, nº de unidades]
+const PERECIVEIS=[
+  ["Frutas (as que estiverem boas e baratas)","8 kg · preço médio R$ 7/kg",7,8],
+  ["Alface","2 pés",4,2],["Tomate","1,5 kg",8,1.5],["Abobrinha","1 kg",6,1],["Brócolis","2 maços",8,2],
+  ["Limão","500 g",6,.5],["Cebola","500 g",5,.5],["Alho","2 cabeças (~100 g)",35,.1],["Leite","6 litros",5.5,6],["Iogurte natural","2 potes de 1 kg",14,2],
+  ["Pão integral","2 pacotes",10,2],["Queijo minas frescal","500 g",40,.5],["Chocolate 70%","2 barras",12,2]
+];
+const SEMANA=[["Ovos","30 (1 bandeja)",22,1],["Batata-doce","3 kg",6,3],["Cenoura","1 kg",5,1]];
+const PROTEINA=[
+  ["Filé de peito de frango","6 kg",22,6],["Acém moído","3 kg",35,3],["Filé de tilápia","1 kg",55,1],
+  ["Atum em lata","4 latas",9,4],["Sardinha em lata","2 latas",7,2]
+];
+const C=[
+  {id:"c1",cor:"--c1",t:"Compra 1",d:"Dia 1 · a compra grande do mês",g:[
+    ["🥬 Frutas, verduras e frios",PERECIVEIS],
+    ["🥩 Proteínas (para 15 dias)",[...PROTEINA,...SEMANA]],
+    ["🍚 Despensa (para o mês todo)",[
+      ["Arroz","1 pacote de 5 kg",25,1],["Feijão carioca","2 kg",7,2],["Aveia","2 pacotes de 500 g",9,2],
+      ["Macarrão integral","2 pacotes de 500 g",7,2],
+
+      ["Mix de castanhas","500 g",40,1],["Café em grão","1 kg",130,1],["Azeite","500 ml",35,1],
+      ["Óleo","1 garrafa",8,1],["Molho de tomate","4 sachês",3,4],
+      ["Sal e temperos","conforme precisar",15,1]]],
+    ["🥤 Bebidas",[["Coca-Cola Zero garrafinha mini (200 ml)","1 fardinho com 12",28,1]]],
+    ["🧽 Limpeza",[
+      ["Sabão líquido","2 litros",30,1],["Amaciante","2 litros",18,1],["Desinfetante","1 frasco de 2 L",10,1],
+      ["Água sanitária","2 frascos de 2 L",7,2],["Detergente","4 unidades",2.8,4],["Multiuso","1 unidade",6,1],
+      ["Esponjas","2 unidades",2.5,2],["Pano de limpeza","1 pacote",12,1],["Saco de lixo","2 pacotes",10,2],
+      ["Papel toalha","2 rolos",4,2],["Odorizador de ambiente (spray)","2 unidades",13,2]]],
+    ["🧴 Higiene",[
+      ["Papel higiênico","2 pacotes de 12",22,2],["Sabonete","1 pacote com 6",14,1],["Pasta de dente","3 unidades",6,3],
+      ["Fio dental","1 unidade",8,1],["Desodorante","2 unidades",15,2],
+      ["Escova de dente (a cada 3 meses)","3 unidades",5,3]]]
+  ]},
+  {id:"c2",cor:"--c2",t:"Compra 2",d:"Dia 8 · só os frescos da semana",g:[
+    ["🥬 Frutas, verduras e frios",PERECIVEIS],["🥚 Reposição da semana",SEMANA],
+    ["🥤 Bebidas",[["Coca-Cola Zero garrafinha mini (200 ml)","1 fardinho com 12",28,1]]]]},
+  {id:"c3",cor:"--c3",t:"Compra 3",d:"Dia 15 · frescos + proteínas da 2ª quinzena",g:[
+    ["🥬 Frutas, verduras e frios",PERECIVEIS],
+    ["🥩 Proteínas (para 15 dias)",[...PROTEINA,...SEMANA]],
+    ["🧴 Reposição",[["Papel higiênico","1 pacote de 12",22,1]]]]},
+  {id:"c4",cor:"--c4",t:"Compra 4",d:"Dia 22 · igual à Compra 2",g:[
+    ["🥬 Frutas, verduras e frios",PERECIVEIS],["🥚 Reposição da semana",SEMANA]]}
+];
+// Cardápio: [texto, alimento, porções]. Valores por porção: [proteína, carbo, gordura] em gramas
+const A={ovo:[6.3,.5,5],pao:[3,12,1],fruta:[1,22,.3],aveia10:[1.4,6,.8],whey:[24,2,1.5],
+  arroz100:[2.5,28,.2],feijao100:[4.8,13.6,.5],frango100:[32,0,2.5],acem100:[27,0,11],batata100:[.6,18.4,.1],
+  iog:[6.5,9,5.5],cast:[2.5,3,9],leg:[3,10,.5],azeite5:[0,0,4.5],leite200:[6.4,9.6,3],choc:[.8,3.5,4.2],
+  queijo30:[5.2,1,6],macarrao100:[5,30,1]};
+const CARD=[
+ {q:"💪 Homem, 40 anos",meta:[160,300,75],r:[
+  ["☕ Café da manhã",[["2 ovos","ovo",2],["2 fatias de pão integral","pao",2],["1 fruta","fruta",1],["café sem açúcar",0]]],
+  ["⚡ Antes do treino",[["1 fruta","fruta",1],["40 g de aveia","aveia10",4]]],
+  ["🏋️ Depois do treino",[["1 dose de whey (30 g)","whey",1],["200 ml de leite","leite200",1]]],
+  ["🍛 Almoço",[["220 g de arroz","arroz100",2.2],["150 g de feijão (1 concha e meia)","feijao100",1.5],["120 g de frango","frango100",1.2],["salada e legumes (200 g)","leg",1],["1 colher de sopa de azeite","azeite5",2]]],
+  ["🥣 Lanche",[["1 pote de iogurte natural (170 g)","iog",1],["30 g de aveia","aveia10",3],["1 punhado de castanhas (15 g)","cast",1],["1 quadradinho de chocolate 70% (10 g)","choc",1]]],
+  ["🌙 Jantar",[["200 g de batata-doce","batata100",2],["120 g de acém moído","acem100",1.2],["legumes (200 g)","leg",1],["1 colher de chá de azeite","azeite5",1],["1 fruta de sobremesa","fruta",1]]]]},
+ {q:"💪 Mulher, 40 anos",meta:[130,220,60],r:[
+  ["☕ Café da manhã",[["2 ovos","ovo",2],["1 fatia de pão integral","pao",1],["1 fruta","fruta",1],["café sem açúcar",0]]],
+  ["⚡ Antes do treino",[["1 fruta","fruta",1],["30 g de aveia","aveia10",3]]],
+  ["🏋️ Depois do treino",[["1 dose de whey (30 g) com água","whey",1]]],
+  ["🍛 Almoço",[["200 g de arroz","arroz100",2],["100 g de feijão (1 concha)","feijao100",1],["100 g de frango","frango100",1],["salada e legumes (200 g)","leg",1],["1 colher de sopa de azeite","azeite5",2]]],
+  ["🥣 Lanche",[["1 pote de iogurte natural (170 g)","iog",1],["20 g de aveia","aveia10",2],["1 punhado de castanhas (15 g)","cast",1],["1 quadradinho de chocolate 70% (10 g)","choc",1]]],
+  ["🌙 Jantar",[["150 g de batata-doce","batata100",1.5],["70 g de frango ou peixe","frango100",.7],["legumes (200 g)","leg",1],["1 colher de sopa de azeite","azeite5",2]]]]},
+ {q:"🧓 Senhor, 70 anos",meta:[85,220,60],r:[
+  ["☕ Café da manhã",[["2 fatias de pão integral","pao",2],["1 fatia de queijo minas (30 g)","queijo30",1],["200 ml de leite com café","leite200",1],["1 fruta","fruta",1]]],
+  ["🍛 Almoço",[["180 g de arroz","arroz100",1.8],["100 g de feijão (1 concha)","feijao100",1],["60 g de frango desfiado","frango100",.6],["salada e legumes (200 g)","leg",1],["1 colher de sopa e meia de azeite","azeite5",3]]],
+  ["🥣 Lanche",[["1 pote de iogurte natural (170 g)","iog",1],["1 fruta","fruta",1],["1 punhado de castanhas (15 g)","cast",1]]],
+  ["🌙 Jantar",[["120 g de macarrão integral","macarrao100",1.2],["50 g de acém moído no molho","acem100",.5],["legumes (200 g)","leg",1],["1 colher de chá de azeite","azeite5",1]]],
+  ["🌛 Antes de dormir",[["200 ml de leite","leite200",1]]]]}
+];
+const kcal=([p,c,g])=>p*4+c*4+g*9;
+const g0=v=>Math.round(v).toLocaleString("pt-BR");
+let cardHtml="";
+for(const pe of CARD){
+  const t=[0,0,0]; let ref="";
+  for(const [nome,itens] of pe.r){
+    const m=[0,0,0];
+    for(const [txt,k,n] of itens) if(k) A[k].forEach((v,i)=>m[i]+=v*n);
+    m.forEach((v,i)=>t[i]+=v);
+    ref+=`<div class="ref"><b>${nome} <span class="mu" style="float:right;font-weight:500">${g0(kcal(m))} kcal</span></b>${itens.map(x=>x[0]).join(" + ")}</div>`;
+  }
+  const linha=(r,v)=>`<tr><td>${r}</td><td class="p">${g0(v[0])} g</td><td class="p">${g0(v[1])} g</td><td class="p">${g0(v[2])} g</td><td class="p">${g0(kcal(v))}</td></tr>`;
+  cardHtml+=`<div class="card"><p><b>${pe.q}</b></p>${ref}
+  <table style="margin-top:10px"><tr><td></td><td class="p mu">Prot.</td><td class="p mu">Carbo</td><td class="p mu">Gord.</td><td class="p mu">kcal</td></tr>
+  ${linha("Cardápio",t)}${linha("Meta",pe.meta)}</table></div>`;
+}
+document.getElementById("cardapio").innerHTML=cardHtml;
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const esc=s=>s.replace(/[&<]/g,c=>c=="&"?"&amp;":"&lt;");
+let mes=0, html="";
+for(const c of C){
+  let tot=0, corpo="";
+  for(const [titulo,itens] of c.g){
+    let sub=0, linhas="";
+    for(const [n,q,p,u] of itens){
+      const v=p*u; sub+=v;
+      linhas+=`<tr><td>${esc(n)}</td><td class="q">${esc(q)}</td><td class="p">${brl(v)}</td></tr>`;
+    }
+    tot+=sub;
+    corpo+=`<h3>${titulo}</h3><table>${linhas}<tr class="sub"><td colspan="2">Subtotal</td><td class="p">${brl(sub)}</td></tr></table>`;
+  }
+  mes+=tot; document.getElementById("r-"+c.id).textContent=brl(tot);
+  html+=`<h2 id="${c.id}" style="color:var(${c.cor})">${c.t}</h2><p class="mu">${c.d}</p>
+  <div class="card compra" style="border-left-color:var(${c.cor})">${corpo}
+  <div class="tot"><span>Total</span><span style="color:var(${c.cor})">${brl(tot)}</span></div></div>`;
+}
+document.getElementById("compras").innerHTML=html;
+document.getElementById("totalMes").textContent=brl(mes);
+document.getElementById("porPessoa").textContent=brl(mes/3);
+</script>
+</body>
+</html>
